@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My account — MediPlus Care</title><meta name="description" content="Your MediPlus Care orders, prescriptions, refill plans, bookings and CarePoints.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1 id="dash-title">My account</h1><p id="dash-sub">Orders, prescriptions, refill plans and CarePoints — all in one place.</p></div>
+<div id="dash-guest" class="empty" style="display:none"><div class="big">👋</div><h3>Please sign in</h3><p>Your orders, prescriptions and refill plans live in your account.</p><br><a class="btn" href="login.html?next=dashboard.html">Sign in</a> <a class="btn white" href="signup.html">Create account</a></div>
+<div id="dash-main" style="display:none">
+<div class="dash-grid" id="dash-stats"></div>
+<div class="layout-2" style="margin-bottom:44px">
+<div>
+<div class="panel" style="margin-bottom:18px"><h3>My orders</h3><div id="dash-orders"></div></div>
+<div class="panel" style="margin-bottom:18px"><h3>My prescriptions</h3><div id="dash-rx"></div></div>
+<div class="panel"><h3>Service bookings</h3><div id="dash-bookings"></div></div>
+</div>
+<div>
+<div class="panel" style="margin-bottom:18px"><h3>Refill plans</h3><div id="dash-refills"></div><a class="btn white" href="refill.html" style="margin-top:8px">Add refill plan</a></div>
+<div class="panel" style="margin-bottom:18px"><h3>Saved items</h3><div id="dash-wish"></div></div>
+<div class="panel"><h3>Profile</h3>
+<div class="field"><label>Name</label><input type="text" id="pf-name"></div>
+<div class="field"><label>Mobile</label><input type="tel" id="pf-phone"></div>
+<div class="field"><label>Email</label><input type="email" id="pf-email" disabled></div>
+<button class="btn" onclick="saveProfile()">Save profile</button>
+<button class="btn white" onclick="logout()" style="margin-left:8px">Sign out</button>
+</div>
+</div></div></div></div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const me=currentUser();
+if(!me){document.getElementById("dash-guest").style.display="block"}
+else{
+ document.getElementById("dash-main").style.display="block";
+ document.getElementById("dash-title").textContent="Assalamu alaikum, "+me.name.split(" ")[0];
+ const orders=store.get("orders",[]),rxs=store.get("prescriptions",[]),refills=store.get("refills",[]),bookings=store.get("bookings",[]);
+ const points=orders.reduce((a,o)=>a+(o.points||0),0);
+ document.getElementById("dash-stats").innerHTML=`
+ <div class="dash-card"><b>${orders.length}</b><span>Orders placed</span></div>
+ <div class="dash-card"><b>${points}</b><span>CarePoints (worth ${money(points)})</span></div>
+ <div class="dash-card"><b>${refills.length}</b><span>Active refill plans</span></div>
+ <div class="dash-card"><b>${rxs.length}</b><span>Prescriptions on file</span></div>`;
+ const STAGES=["Pharmacist verification","Preparing","Out for delivery","Delivered"];
+ document.getElementById("dash-orders").innerHTML=orders.length?orders.map(o=>{
+  const idx=Math.max(0,STAGES.indexOf(o.status));
+  return`<div class="order-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+  <b>Order ${o.ref}</b><span class="status ${idx<2?"amber":""}">${o.status}</span></div>
+  <div class="sub" style="font-size:.9rem">${o.date} · ${o.slot} · ${o.payment} · ${o.area}</div>
+  <div style="margin:8px 0">${o.items.map(i=>`${i.name} × ${i.qty}${i.rx?' <b style="color:var(--red)">Rx</b>':""}`).join("<br>")}</div>
+  <div class="progress">${STAGES.map((s,i)=>`<i class="${i<=idx?"done":""}"></i>`).join("")}</div>
+  <div class="sub" style="font-size:.82rem">${STAGES.join(" → ")}</div>
+  <div style="display:flex;justify-content:space-between;margin-top:10px"><b>Total ${money(o.total)}</b>
+  <button class="add-btn" onclick="reorder('${o.ref}')">Order again</button></div></div>`}).join("")
+ :`<p class="sub">No orders yet. <a href="shop.html" style="color:var(--teal);font-weight:700">Browse medicines →</a></p>`;
+ document.getElementById("dash-rx").innerHTML=rxs.length?rxs.map(r=>`<div class="order-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>${r.ref}</b><span class="status amber">${r.status}</span></div>
+ <div class="sub" style="font-size:.9rem">Patient: ${r.patient} · ${r.date} · ${r.area}<br>File: ${r.file}</div></div>`).join("")
+ :`<p class="sub">No prescriptions uploaded yet. <a href="prescription.html" style="color:var(--teal);font-weight:700">Upload one →</a></p>`;
+ document.getElementById("dash-bookings").innerHTML=bookings.length?bookings.map(b=>`<div class="order-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b>${b.service}</b><span class="status">${b.status}</span></div>
+ <div class="sub" style="font-size:.9rem">${b.date} at ${b.slot} · ${b.store}<br>Ref ${b.ref} · ${b.price===0?"Free":money(b.price)}</div></div>`).join("")
+ :`<p class="sub">No service bookings yet. <a href="services.html" style="color:var(--teal);font-weight:700">Book a health check →</a></p>`;
+ document.getElementById("dash-refills").innerHTML=refills.length?refills.map((r,i)=>`<div class="order-card"><b>${r.med}</b> <span class="status">${r.status}</span>
+ <div class="sub" style="font-size:.9rem">${r.cycle} · next ${r.date} · reminder to ${r.phone}${r.auto?" · auto-deliver on":""}</div>
+ <button class="add-btn" style="margin-top:9px;background:var(--red)" onclick="cancelRefill(${i})">Cancel plan</button></div>`).join("")
+ :`<p class="sub">No refill plans yet — never run out of monthly medicine again.</p>`;
+ const saved=wish.map(byId).filter(Boolean);
+ document.getElementById("dash-wish").innerHTML=saved.length?saved.map(p=>`<div class="cart-line"><img src="images/${p.img}" alt="${p.name}"><div class="grow"><a class="card-name" href="product.html?id=${p.id}">${p.name}</a><div><strong>${money(p.price)}</strong></div></div><div data-stepper="${p.id}">${stepperHTML(p.id)}</div></div>`).join("")
+ :`<p class="sub">Nothing saved yet. Tap ♥ on any product to keep it here.</p>`;
+ document.getElementById("pf-name").value=me.name;
+ document.getElementById("pf-phone").value=me.phone||"";
+ document.getElementById("pf-email").value=me.email;
+}
+function reorder(ref){
+ const o=store.get("orders",[]).find(x=>x.ref===ref);if(!o)return;
+ o.items.forEach(i=>{if(byId(i.id))cart[i.id]=(cart[i.id]||0)+i.qty});
+ saveCart();toast("Order "+ref+" added back to your basket");
+ setTimeout(()=>location.href="cart.html",700);
+}
+function cancelRefill(i){
+ const list=store.get("refills",[]);const removed=list.splice(i,1)[0];
+ store.set("refills",list);toast("Refill plan cancelled for "+removed.med);setTimeout(()=>location.reload(),700);
+}
+function saveProfile(){
+ const name=document.getElementById("pf-name").value.trim(),phone=document.getElementById("pf-phone").value.trim();
+ if(name.length<3){toast("Please enter your full name",false);return}
+ if(phone&&!validPhone(phone)){toast("Enter a valid Bangladeshi mobile number",false);return}
+ const users=store.get("users",[]),user=users.find(x=>x.email===me.email);
+ if(user){user.name=name;user.phone=phone;store.set("users",users)}
+ store.set("session",{name,email:me.email,phone});
+ toast("Profile saved");
+}
+function logout(){localStorage.removeItem("mp_session");toast("Signed out — take care");setTimeout(()=>location.href="index.html",600)}
+</script></body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your order & checkout — MediPlus Care</title><meta name="description" content="Review your MediPlus Care order, choose a delivery slot and pay by bKash, Nagad, card or cash.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1>Your order</h1><p>Review your items, choose a delivery slot and pay the way you prefer. A pharmacist checks every order before dispatch.</p></div>
+<div id="cart-empty" class="empty" style="display:none"><div class="big">🧺</div><h3>Your order is empty</h3><p>Add medicines and daily care, or upload a prescription and let our pharmacist build the order for you.</p><br><a class="btn" href="shop.html">Browse medicines</a> <a class="btn white" href="prescription.html">Upload prescription</a></div>
+<div class="layout-2" id="cart-layout" style="margin:24px 0 44px">
+<div class="panel"><h3>Items</h3><div id="cart-lines"></div>
+<div id="rx-warning"></div>
+<div class="field" style="margin-top:18px"><label>Promo code</label>
+<div style="display:flex;gap:10px"><input type="text" id="promo" placeholder="HEALTH10 or REFILL15" style="flex:1"><button class="btn white" type="button" onclick="applyPromo()">Apply</button></div>
+<div class="hint" id="promo-msg">HEALTH10 = 10% off first order · REFILL15 = 15% off refill orders over ৳1,000</div></div>
+</div>
+<form class="panel" id="checkout-form" novalidate><h3>Delivery & payment</h3>
+<div class="field"><label>Full name *</label><input type="text" id="co-name" placeholder="Your name"><div class="err-text" id="err-co-name">Please enter your name.</div></div>
+<div class="field"><label>Mobile number *</label><input type="tel" id="co-phone" placeholder="01XXXXXXXXX"><div class="err-text" id="err-co-phone">Enter a valid Bangladeshi mobile number.</div></div>
+<div class="field"><label>Delivery area *</label><select id="co-area"></select></div>
+<div class="field"><label>Full address *</label><textarea id="co-address" rows="2" placeholder="House, road, block, landmark"></textarea><div class="err-text" id="err-co-address">Please enter the delivery address.</div></div>
+<div class="field"><label>Delivery slot</label><select id="co-slot"></select></div>
+<div class="field"><label>Payment method</label><div class="radio-row" id="pay-row"></div></div>
+<div id="rx-check-wrap"></div>
+<div id="summary" style="margin:16px 0"></div>
+<button class="btn" type="submit" style="width:100%">Place order</button>
+<p class="sub" style="font-size:.85rem;margin-top:11px;text-align:center">By ordering you agree that prescription items are dispensed only after pharmacist verification.</p>
+</form></div></div>
+<div class="modal-bg" id="order-modal"><div class="modal"><div class="big">✅</div><h2>Order placed</h2><p class="sub" id="order-modal-text" style="margin:12px 0 20px"></p><a class="btn" href="dashboard.html">Track my order</a> <a class="btn white" href="shop.html">Continue shopping</a></div></div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+let promoRate=0,payMethod="Cash on delivery";
+const PAY=["Cash on delivery","bKash","Nagad","Card"];
+document.getElementById("co-area").innerHTML=AREAS.map(a=>`<option>${a}</option>`).join("");
+document.getElementById("co-slot").innerHTML=SLOTS.map(s=>`<option>${s}</option>`).join("");
+function drawPay(){document.getElementById("pay-row").innerHTML=PAY.map(m=>`<div class="radio-card ${m===payMethod?"on":""}" onclick="payMethod='${m}';drawPay()">${m}</div>`).join("")}
+drawPay();
+const u=currentUser();if(u){document.getElementById("co-name").value=u.name;if(u.phone)document.getElementById("co-phone").value=u.phone}
+function applyPromo(){
+ const code=document.getElementById("promo").value.trim().toUpperCase(),msg=document.getElementById("promo-msg");
+ if(code==="HEALTH10"){promoRate=0.10;msg.textContent="✓ HEALTH10 applied — 10% off your order."}
+ else if(code==="REFILL15"&&cartTotal()>=1000){promoRate=0.15;msg.textContent="✓ REFILL15 applied — 15% off your refill order."}
+ else if(code==="REFILL15"){promoRate=0;msg.textContent="REFILL15 needs an order of ৳1,000 or more."}
+ else{promoRate=0;msg.textContent="That code is not valid. Try HEALTH10."}
+ renderCart();
+}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([id])=>byId(id));
+ document.getElementById("cart-empty").style.display=entries.length?"none":"block";
+ document.getElementById("cart-layout").style.display=entries.length?"grid":"none";
+ if(!entries.length)return;
+ document.getElementById("cart-lines").innerHTML=entries.map(([id,q])=>{const p=byId(id);return`<div class="cart-line">
+ <img src="images/${p.img}" alt="${p.name}"><div class="grow"><a class="card-name" href="product.html?id=${p.id}">${p.name}</a>
+ <div class="generic">${p.generic} · ${p.pack}${p.rx?' · <b style="color:var(--red)">Rx</b>':""}</div>
+ <div><strong>${money(p.price*q)}</strong> <span class="sub">(${money(p.price)} each)</span></div></div>
+ <div data-stepper="${p.id}">${stepperHTML(p.id)}</div>
+ <button class="icon-btn" title="Remove" onclick="setQty('${p.id}',0)">✕</button></div>`}).join("");
+ const hasRx=cartHasRx(),hasRxOnFile=store.get("prescriptions",[]).length>0;
+ document.getElementById("rx-warning").innerHTML=hasRx?`<div class="notice red"><b>Prescription item in your order.</b> ${hasRxOnFile?"We found a prescription on your account — our pharmacist will match it to this order and call if anything is unclear.":"Please upload your prescription so our pharmacist can verify before dispatch."} <a href="prescription.html" style="font-weight:800;text-decoration:underline">Upload prescription</a></div>`:"";
+ document.getElementById("rx-check-wrap").innerHTML=hasRx?`<label style="display:flex;gap:10px;align-items:start;margin-bottom:6px"><input type="checkbox" id="co-rx-ok" style="margin-top:4px"><span>I have a valid prescription for the Rx item(s) and agree to pharmacist verification before dispatch. *</span></label><div class="err-text" id="err-co-rx">Please confirm prescription verification to place this order.</div>`:"";
+ const sub=cartTotal(),disc=Math.round(sub*promoRate),delivery=sub-disc>=800?0:60,total=sub-disc+delivery;
+ document.getElementById("summary").innerHTML=`
+ <div class="sum-row"><span>Subtotal (${cartCount()} items)</span><span>${money(sub)}</span></div>
+ ${disc?`<div class="sum-row"><span>Promo discount</span><span style="color:var(--teal-d)">− ${money(disc)}</span></div>`:""}
+ <div class="sum-row"><span>Delivery</span><span>${delivery===0?"Free":money(delivery)}</span></div>
+ <div class="sum-row total"><span>Total to pay</span><span>${money(total)}</span></div>
+ <div class="sub" style="font-size:.85rem">You earn ${Math.floor(total/50)} CarePoints on this order.</div>`;
+}
+window.onCartChange=renderCart;
+renderCart();
+document.getElementById("checkout-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!cartCount()){toast("Your order is empty",false);return}
+ const name=document.getElementById("co-name").value.trim(),phone=document.getElementById("co-phone").value.trim(),address=document.getElementById("co-address").value.trim();
+ let ok=name.length>=3;document.getElementById("err-co-name").style.display=ok?"none":"block";
+ const okPhone=validPhone(phone);document.getElementById("err-co-phone").style.display=okPhone?"none":"block";ok=ok&&okPhone;
+ const okAddr=address.length>=10;document.getElementById("err-co-address").style.display=okAddr?"none":"block";ok=ok&&okAddr;
+ if(cartHasRx()){const rxOk=document.getElementById("co-rx-ok").checked;document.getElementById("err-co-rx").style.display=rxOk?"none":"block";ok=ok&&rxOk}
+ if(!ok){toast("Please fix the highlighted fields",false);return}
+ const sub=cartTotal(),disc=Math.round(sub*promoRate),delivery=sub-disc>=800?0:60,total=sub-disc+delivery;
+ const ref="MP-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ const orders=store.get("orders",[]);
+ orders.unshift({ref,items:Object.entries(cart).map(([id,q])=>({id,name:byId(id).name,qty:q,price:byId(id).price,rx:byId(id).rx})),
+ total,delivery,discount:disc,name,phone,area:document.getElementById("co-area").value,address,
+ slot:document.getElementById("co-slot").value,payment:payMethod,points:Math.floor(total/50),
+ status:cartHasRx()?"Pharmacist verification":"Preparing",date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})});
+ store.set("orders",orders);
+ cart={};saveCart();promoRate=0;renderCart();
+ document.getElementById("order-modal-text").innerHTML=`Order <b>${ref}</b> · ${money(total)} · ${payMethod}.<br>Delivery to ${address} (${document.getElementById("co-area").value}), ${document.getElementById("co-slot").value.toLowerCase()}. Our pharmacist will call <b>${phone}</b> to confirm before dispatch.`;
+ document.getElementById("order-modal").classList.add("show");
+});
+</script></body></html>

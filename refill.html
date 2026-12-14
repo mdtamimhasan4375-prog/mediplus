@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Refill plans & reminders — MediPlus Care</title><meta name="description" content="Monthly medicine refill calculator, reminders and 15% repeat-order savings at MediPlus Care.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="active">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1>Refill plans & reminders</h1><p>For BP, diabetes, thyroid and other monthly medicines. Tell us the dose, and we remind you three days before the strip ends — with 15% off every repeat order.</p></div>
+<div class="layout-2" style="margin:26px 0 40px">
+<div class="panel"><h3>Refill calculator</h3>
+<div class="field"><label>Medicine</label><select id="calc-med"></select></div>
+<div class="field"><label>Tablets per day</label><input type="number" id="calc-dose" value="2" min="1" max="12"></div>
+<div class="field"><label>Days to cover</label><select id="calc-days"><option value="30">30 days (1 month)</option><option value="60">60 days (2 months)</option><option value="90" selected>90 days (3 months — best value)</option></select></div>
+<button class="btn" style="width:100%" onclick="calculate()">Calculate my refill</button>
+<div class="calc-result" id="calc-result" style="display:none"></div>
+</div>
+<form class="panel" id="refill-form" novalidate><h3>Start a refill plan</h3>
+<div class="field"><label>Medicine name *</label><input type="text" id="rf-med" placeholder="e.g. CardioSteady 5 mg"><div class="err-text" id="err-rf-med">Please enter the medicine name.</div></div>
+<div class="field"><label>How often?</label><select id="rf-cycle"><option>Every 30 days</option><option>Every 45 days</option><option>Every 60 days</option><option>Every 90 days</option></select></div>
+<div class="field"><label>Next refill date *</label><input type="date" id="rf-date"><div class="err-text" id="err-rf-date">Please choose the next refill date.</div></div>
+<div class="field"><label>Mobile for reminder *</label><input type="tel" id="rf-phone" placeholder="01XXXXXXXXX"><div class="err-text" id="err-rf-phone">Enter a valid Bangladeshi mobile number.</div></div>
+<label style="display:flex;gap:10px;align-items:start;margin-bottom:18px"><input type="checkbox" id="rf-auto" style="margin-top:4px"><span>Auto-deliver each cycle (we still call to confirm before dispatch)</span></label>
+<button class="btn" type="submit" style="width:100%">Save refill plan</button>
+<p class="sub" style="margin-top:12px;font-size:.88rem">Prescription medicines still need a valid prescription on file — <a href="prescription.html" style="color:var(--teal);font-weight:700">upload it here</a>.</p>
+</form></div>
+<section style="padding-top:0"><div class="sec-head"><div><h2>Refill favourites</h2><p class="sub">Monthly medicines our members reorder most.</p></div></div><div class="grid" id="refill-grid"></div></section>
+</div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const meds=PRODUCTS.filter(p=>["Heart & BP","Diabetes Care","Vitamins & Supplements"].includes(p.cat));
+document.getElementById("calc-med").innerHTML=meds.map(p=>`<option value="${p.id}">${p.name} — ${p.pack} · ${money(p.price)}</option>`).join("");
+function packSize(p){const m=p.pack.match(/(\d+)\s*(tablets|capsules|softgels)/);return m?parseInt(m[1]):30}
+function calculate(){
+ const p=byId(document.getElementById("calc-med").value);
+ const dose=Math.max(1,parseInt(document.getElementById("calc-dose").value)||1);
+ const days=parseInt(document.getElementById("calc-days").value);
+ const need=dose*days,packs=Math.ceil(need/packSize(p));
+ const total=packs*p.price,discounted=Math.round(total*0.85);
+ const end=new Date(Date.now()+days*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ const r=document.getElementById("calc-result");r.style.display="block";
+ r.innerHTML=`<b>${p.name}</b><br>You need <b>${need} tablets</b> for ${days} days = <b>${packs} pack${packs>1?"s":""}</b> of ${p.pack}.<br>
+ Regular price ${money(total)} · <b style="color:var(--teal-d)">Refill price ${money(discounted)} (save ${money(total-discounted)})</b><br>
+ <span class="sub">That is about ${money(discounted/days)} per day. We would remind you on ${new Date(Date.now()+(days-3)*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long"})} — three days before you run out on ${end}.</span><br><br>
+ <button class="btn" onclick="addToCart('${p.id}',${packs})">Add ${packs} pack${packs>1?"s":""} to order</button>`;
+}
+document.getElementById("refill-grid").innerHTML=PRODUCTS.filter(p=>p.badge.includes("Refill")||p.rx).slice(0,4).map(cardHTML).join("");
+document.getElementById("rf-date").min=new Date().toISOString().slice(0,10);
+document.getElementById("refill-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const med=document.getElementById("rf-med").value.trim(),date=document.getElementById("rf-date").value,phone=document.getElementById("rf-phone").value.trim();
+ let ok=med.length>=3;document.getElementById("err-rf-med").style.display=ok?"none":"block";
+ const okDate=!!date;document.getElementById("err-rf-date").style.display=okDate?"none":"block";ok=ok&&okDate;
+ const okPhone=validPhone(phone);document.getElementById("err-rf-phone").style.display=okPhone?"none":"block";ok=ok&&okPhone;
+ if(!ok){toast("Please fix the highlighted fields",false);return}
+ const list=store.get("refills",[]);
+ list.unshift({med,cycle:document.getElementById("rf-cycle").value,date,phone,auto:document.getElementById("rf-auto").checked,status:"Active"});
+ store.set("refills",list);
+ toast("Refill plan saved for "+med+" — reminder set for "+phone);
+ e.target.reset();
+});
+calculate();
+</script></body></html>

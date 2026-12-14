@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product details — MediPlus Care</title><meta name="description" content="Product details, generic name, pack size, price and pharmacist guidance at MediPlus Care.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="active">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+<div class="wrap" id="detail-wrap"></div>
+<section class="wrap"><div class="sec-head"><div><h2>You may also need</h2></div></div><div class="grid" id="related"></div></section>
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const p=byId(new URLSearchParams(location.search).get("id"))||PRODUCTS[0];
+document.title=p.name+" — MediPlus Care";
+const off=Math.round((1-p.price/p.old)*100);
+document.getElementById("detail-wrap").innerHTML=`<div class="detail">
+<div><img class="main" src="images/${p.img}" alt="${p.name}"></div>
+<div><span class="cat">${p.cat}</span>${p.rx?' <span class="rx-mark" style="position:static">Rx — prescription required</span>':""}
+<h1>${p.name}</h1>
+<div class="generic" style="font-size:1.02rem">Generic: <b>${p.generic}</b> · ${p.pack} · by ${p.maker}</div>
+<div class="rating" style="margin-top:8px">★ ${p.rating} <span>(${p.reviews.toLocaleString()} verified reviews)</span></div>
+<div class="price">${money(p.price)} <s>${money(p.old)}</s> <span class="off" style="position:static">${off}% OFF</span></div>
+<div class="sub">${p.unit} · In stock at Dhanmondi flagship · Order in the next 3 hrs for delivery today</div>
+<p style="margin:18px 0;color:var(--mut)">${p.desc}</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div data-stepper="${p.id}">${stepperHTML(p.id)}</div>
+<button class="btn white" onclick="toggleWish('${p.id}',this);this.textContent=wish.includes('${p.id}')?'♥ Saved':'♡ Save for later'">${wish.includes(p.id)?"♥ Saved":"♡ Save for later"}</button>
+${p.rx?'<a class="btn red" href="prescription.html">Upload prescription</a>':""}</div>
+<table class="spec-table">
+<tr><td>Generic name</td><td>${p.generic}</td></tr>
+<tr><td>Pack size</td><td>${p.pack}</td></tr>
+<tr><td>Manufacturer</td><td>${p.maker}</td></tr>
+<tr><td>Prescription</td><td>${p.rx?"Required — verified by our pharmacist before dispatch":"Not required"}</td></tr>
+<tr><td>Storage</td><td>Store below 30°C, away from moisture and direct sunlight</td></tr>
+<tr><td>Expiry promise</td><td>Minimum 6 months to expiry at delivery</td></tr>
+</table>
+<div class="notice"><b>How to use:</b> ${p.use}</div>
+${p.rx?'<div class="notice red"><b>Prescription medicine:</b> we dispense this only against a valid prescription from a registered physician. Upload a clear photo and our pharmacist will call to confirm dose and quantity.</div>':""}
+</div></div>`;
+document.getElementById("related").innerHTML=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(PRODUCTS.filter(x=>x.cat!==p.cat)).slice(0,4).map(cardHTML).join("");
+</script></body></html>

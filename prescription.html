@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload prescription — MediPlus Care</title><meta name="description" content="Upload your prescription and a licensed MediPlus Care pharmacist will verify and deliver your medicine.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class="active rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1>Order by prescription</h1><p>Upload a clear photo of your prescription. A licensed pharmacist reads it, checks availability and interactions, then calls you to confirm items and total before anything is dispatched.</p></div>
+<div class="layout-2" style="margin:26px 0 40px">
+<form class="panel" id="rx-form" novalidate>
+<h3>Your prescription</h3>
+<div class="upload-box" id="upload-box" onclick="document.getElementById('rx-file').click()">
+<div class="big">📋</div><b>Tap to upload prescription photo</b>
+<p class="sub">JPG or PNG · make sure the doctor's name, date and medicine names are readable</p>
+<img id="rx-preview" style="display:none" alt="Your prescription preview">
+<div id="rx-file-name" style="font-weight:700;color:var(--teal-d)"></div>
+</div>
+<input type="file" id="rx-file" accept="image/*" style="display:none">
+<div class="err-text" id="err-file">Please attach a photo of your prescription.</div>
+<div class="field" style="margin-top:18px"><label>Patient name *</label><input type="text" id="rx-patient" placeholder="Full name of the patient"><div class="err-text" id="err-patient">Please enter the patient's name.</div></div>
+<div class="field"><label>Mobile number *</label><input type="tel" id="rx-phone" placeholder="01XXXXXXXXX"><div class="err-text" id="err-phone">Enter a valid Bangladeshi mobile number (01XXXXXXXXX).</div></div>
+<div class="field"><label>Delivery area *</label><select id="rx-area"></select></div>
+<div class="field"><label>Full delivery address *</label><textarea id="rx-address" rows="2" placeholder="House, road, block, landmark"></textarea><div class="err-text" id="err-address">Please enter the delivery address.</div></div>
+<div class="field"><label>Notes for the pharmacist</label><textarea id="rx-notes" rows="2" placeholder="e.g. Generic alternatives are fine · Need 1 month's supply · Diabetic patient"></textarea></div>
+<label style="display:flex;gap:10px;align-items:start;margin-bottom:18px"><input type="checkbox" id="rx-consent" style="margin-top:4px"><span>I confirm this prescription was issued for the named patient by a registered physician, and I agree to a pharmacist verification call.</span></label>
+<div class="err-text" id="err-consent">Please confirm the prescription details to continue.</div>
+<button class="btn red" type="submit" style="width:100%">Send to pharmacist</button>
+</form>
+<div>
+<div class="panel" style="margin-bottom:18px"><h3>What happens next</h3>
+<div class="step" style="border:0;padding:10px 0"><div class="num">1</div><h3>Pharmacist review</h3><p>Within 30 minutes in opening hours, we read your prescription and check every item.</p></div>
+<div class="step" style="border:0;padding:10px 0"><div class="num">2</div><h3>Confirmation call</h3><p>We call to confirm medicines, quantities, generic options and the exact total.</p></div>
+<div class="step" style="border:0;padding:10px 0"><div class="num">3</div><h3>Delivery & dose chart</h3><p>Sealed delivery with a printed dose schedule. Pay on delivery or in advance.</p></div></div>
+<img src="images/notes.jpg" alt="Pharmacist reviewing a prescription" style="border-radius:18px;height:240px;width:100%;object-fit:cover">
+<div class="notice">Prefer to talk? Call <b>16246</b> any time — our Dhanmondi and Banani stores never close.</div>
+</div></div></div>
+<div class="modal-bg" id="rx-modal"><div class="modal"><div class="big">✅</div><h2>Prescription received</h2><p class="sub" id="rx-modal-text" style="margin:12px 0 20px"></p><a class="btn" href="dashboard.html">View in my account</a> <button class="btn white" onclick="document.getElementById('rx-modal').classList.remove('show')">Done</button></div></div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById("rx-area").innerHTML=AREAS.map(a=>`<option>${a}</option>`).join("");
+let rxFileName="";
+document.getElementById("rx-file").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;rxFileName=f.name;
+ document.getElementById("rx-file-name").textContent="Attached: "+f.name;
+ const img=document.getElementById("rx-preview");img.src=URL.createObjectURL(f);img.style.display="block";
+ document.getElementById("err-file").style.display="none";
+});
+function showErr(id,bad){document.getElementById(id).style.display=bad?"block":"none";return!bad}
+document.getElementById("rx-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const patient=document.getElementById("rx-patient").value.trim(),phone=document.getElementById("rx-phone").value.trim(),
+ address=document.getElementById("rx-address").value.trim();
+ let ok=showErr("err-file",!rxFileName);
+ ok=showErr("err-patient",patient.length<3)&&ok;
+ ok=showErr("err-phone",!validPhone(phone))&&ok;
+ ok=showErr("err-address",address.length<10)&&ok;
+ ok=showErr("err-consent",!document.getElementById("rx-consent").checked)&&ok;
+ if(!ok){toast("Please fix the highlighted fields",false);return}
+ const ref="RX-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ const list=store.get("prescriptions",[]);
+ list.unshift({ref,patient,phone,area:document.getElementById("rx-area").value,address,notes:document.getElementById("rx-notes").value.trim(),file:rxFileName,status:"Pharmacist review",date:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})});
+ store.set("prescriptions",list);
+ document.getElementById("rx-modal-text").innerHTML=`Reference <b>${ref}</b> for <b>${patient}</b>. Our pharmacist will call <b>${phone}</b> within 30 minutes (opening hours) to confirm your medicines and total.`;
+ document.getElementById("rx-modal").classList.add("show");
+ e.target.reset();rxFileName="";document.getElementById("rx-preview").style.display="none";document.getElementById("rx-file-name").textContent="";
+});
+</script></body></html>

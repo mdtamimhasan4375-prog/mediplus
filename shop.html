@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medicines & daily care — MediPlus Care</title><meta name="description" content="Browse medicines, vitamins, mother & baby care, personal care and health devices at MediPlus Care.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="active">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1>Medicines & daily care</h1><p>Search by brand or generic name. Items marked <b style="color:var(--red)">Rx</b> need a valid prescription — upload it at checkout and our pharmacist will verify before dispatch.</p></div>
+<div class="toolbar"><div class="searchbox"><input id="q" type="text" placeholder="Search paracetamol, vitamin C, diapers…"><button onclick="render()">Search</button></div>
+<select id="sort" onchange="render()"><option value="pop">Sort: Most popular</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Highest rated</option><option value="name">Name A–Z</option></select>
+<label style="font-weight:600"><input type="checkbox" id="rx-only" onchange="render()"> Rx only</label>
+<label style="font-weight:600"><input type="checkbox" id="otc-only" onchange="render()"> No-prescription only</label>
+<span class="sub" id="count"></span></div>
+<div class="chips" id="cat-chips"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none"><div class="big">🔍</div><h3>Nothing matched that search</h3><p>Try the generic name, or call our pharmacists on <b>16246</b> — if it is stocked in Bangladesh, we will find it for you.</p><br><button class="btn" onclick="resetFilters()">Show everything</button></div>
+<div class="notice">⚕️ Medicine information on this site supports — never replaces — your doctor's advice. Always follow the dose on your prescription and the leaflet inside the pack.</div>
+</div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+const params=new URLSearchParams(location.search);
+let activeCat=params.get("cat")||"All";
+document.getElementById("q").value=params.get("q")||"";
+function drawChips(){document.getElementById("cat-chips").innerHTML=["All",...CATEGORIES].map(c=>`<button class="chip ${c===activeCat?"on":""}" onclick="activeCat='${c}';drawChips();render()">${c}</button>`).join("")}
+function resetFilters(){activeCat="All";document.getElementById("q").value="";document.getElementById("rx-only").checked=false;document.getElementById("otc-only").checked=false;drawChips();render()}
+function render(){
+ const q=document.getElementById("q").value.trim().toLowerCase(),sort=document.getElementById("sort").value;
+ let list=PRODUCTS.filter(p=>(activeCat==="All"||p.cat===activeCat)&&(!q||(p.name+" "+p.generic+" "+p.cat+" "+p.maker).toLowerCase().includes(q)));
+ if(document.getElementById("rx-only").checked)list=list.filter(p=>p.rx);
+ if(document.getElementById("otc-only").checked)list=list.filter(p=>!p.rx);
+ if(sort==="price-low")list.sort((a,b)=>a.price-b.price);else if(sort==="price-high")list.sort((a,b)=>b.price-a.price);
+ else if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);else if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+ else list.sort((a,b)=>b.reviews-a.reviews);
+ document.getElementById("grid").innerHTML=list.map(cardHTML).join("");
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ document.getElementById("count").textContent=list.length+" product"+(list.length===1?"":"s");
+}
+document.getElementById("q").addEventListener("input",render);
+drawChips();render();
+</script></body></html>

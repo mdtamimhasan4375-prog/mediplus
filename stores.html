@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store locations — MediPlus Care</title><meta name="description" content="MediPlus Care store locations, opening hours and 24-hour flagship pharmacies.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="active">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1>Our stores</h1><p>Six stores, two of them open 24 hours. Every store has a licensed pharmacist on duty, a free BP-check corner and same-day delivery within 5 km.</p></div>
+<div class="toolbar"><div class="searchbox"><input id="store-q" type="text" placeholder="Search by area — Dhanmondi, Uttara, Khulna…"><button onclick="drawStores()">Search</button></div><span class="sub" id="store-count"></span></div>
+<div class="grid" id="store-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:40px"></div></div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+function drawStores(){
+ const q=document.getElementById("store-q").value.trim().toLowerCase();
+ const list=STORES.filter(s=>!q||(s.name+" "+s.area+" "+s.address).toLowerCase().includes(q));
+ document.getElementById("store-grid").innerHTML=list.length?list.map(s=>`<article class="card">
+ <a class="card-img"><img src="images/${s.img}" alt="${s.name}"><span class="badge">${s.hours}</span></a>
+ <div class="card-body"><span class="cat">${s.area}</span><div class="card-name">${s.name}</div>
+ <p class="sub" style="font-size:.93rem">${s.address}</p>
+ <div class="price-row"><div><strong>☎ ${s.phone}</strong><small>${s.hours}</small></div>
+ <button class="add-btn" onclick="toast('Directions to ${s.area} sent — see you soon')">Directions</button></div></div></article>`).join("")
+ :`<div class="empty" style="grid-column:1/-1"><div class="big">📍</div><h3>No store matched</h3><p>We deliver across Dhaka, Chattogram and Khulna — call 16246 and we will come to you.</p></div>`;
+ document.getElementById("store-count").textContent=list.length+" store"+(list.length===1?"":"s");
+}
+document.getElementById("store-q").addEventListener("input",drawStores);
+drawStores();
+</script></body></html>

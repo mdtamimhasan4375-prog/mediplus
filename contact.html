@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us — MediPlus Care</title><meta name="description" content="Contact MediPlus Care — 24-hour helpline 16246, email and head office in Dhanmondi, Dhaka.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="active">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1>Contact us</h1><p>Medicine questions, order help or feedback — a pharmacist or care specialist answers, not a bot.</p></div>
+<div class="layout-2" style="margin:26px 0 44px">
+<form class="panel" id="contact-form" novalidate><h3>Send a message</h3>
+<div class="field"><label>Your name *</label><input type="text" id="ct-name" placeholder="Full name"><div class="err-text" id="err-ct-name">Please enter your name.</div></div>
+<div class="field"><label>Email *</label><input type="email" id="ct-email" placeholder="you@example.com"><div class="err-text" id="err-ct-email">Enter a valid email address.</div></div>
+<div class="field"><label>Topic</label><select id="ct-topic"><option>Order help</option><option>Medicine question</option><option>Prescription</option><option>Refill plan</option><option>Feedback</option><option>Other</option></select></div>
+<div class="field"><label>Message *</label><textarea id="ct-msg" rows="4" placeholder="How can we help?"></textarea><div class="err-text" id="err-ct-msg">Please write a short message (at least 10 characters).</div></div>
+<button class="btn" type="submit" style="width:100%">Send message</button>
+</form>
+<div>
+<div class="panel" style="margin-bottom:18px"><h3>Talk to us now</h3>
+<p style="margin-bottom:10px"><b>24-hour helpline:</b> 16246</p>
+<p style="margin-bottom:10px"><b>Email:</b> care@medipluscare.com.bd</p>
+<p style="margin-bottom:10px"><b>Head office:</b> House 27, Road 7, Dhanmondi, Dhaka 1205</p>
+<p><b>Drug licence:</b> DGDA-DHK-2016-4471</p></div>
+<img src="images/storefront.jpg" alt="MediPlus Care flagship storefront at night" style="border-radius:18px;height:260px;width:100%;object-fit:cover">
+<div class="notice red"><b>Medical emergency?</b> Call 999 or go to your nearest hospital first — then call us and we will help with medicines and records.</div>
+</div></div></div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById("contact-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("ct-name").value.trim(),email=document.getElementById("ct-email").value.trim(),msg=document.getElementById("ct-msg").value.trim();
+ let ok=name.length>=3;document.getElementById("err-ct-name").style.display=ok?"none":"block";
+ const okEmail=validEmail(email);document.getElementById("err-ct-email").style.display=okEmail?"none":"block";ok=ok&&okEmail;
+ const okMsg=msg.length>=10;document.getElementById("err-ct-msg").style.display=okMsg?"none":"block";ok=ok&&okMsg;
+ if(!ok){toast("Please fix the highlighted fields",false);return}
+ const list=store.get("messages",[]);
+ list.unshift({name,email,topic:document.getElementById("ct-topic").value,msg,date:new Date().toISOString()});
+ store.set("messages",list);
+ toast("Message sent — we reply within 4 working hours");
+ e.target.reset();
+});
+</script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health services — MediPlus Care</title><meta name="description" content="BP checks, glucose tests, vaccination, medicine reviews and home health visits at MediPlus Care.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="active">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="page-hero"><h1>Health services</h1><p>Free checks, vaccinations and pharmacist consultations at our stores — or a health visit at home for elderly family members. Book a slot and we confirm by SMS.</p></div>
+<div class="grid" id="service-grid" style="grid-template-columns:repeat(3,1fr);margin:26px 0"></div>
+<div class="layout-2" style="margin-bottom:40px">
+<form class="panel" id="svc-form" novalidate><h3>Book a service</h3>
+<div class="field"><label>Service</label><select id="svc-name"></select></div>
+<div class="field"><label>Store</label><select id="svc-store"></select></div>
+<div class="field"><label>Your name *</label><input type="text" id="svc-patient" placeholder="Full name"><div class="err-text" id="err-svc-patient">Please enter your name.</div></div>
+<div class="field"><label>Mobile number *</label><input type="tel" id="svc-phone" placeholder="01XXXXXXXXX"><div class="err-text" id="err-svc-phone">Enter a valid Bangladeshi mobile number.</div></div>
+<div class="field"><label>Preferred date *</label><input type="date" id="svc-date"><div class="err-text" id="err-svc-date">Please choose a date.</div></div>
+<div class="field"><label>Time slot</label><div class="radio-row" id="svc-slots"></div></div>
+<button class="btn" type="submit" style="width:100%">Confirm booking</button>
+</form>
+<div><img src="images/organizing.jpg" alt="Pharmacist preparing a health check at MediPlus Care" style="border-radius:18px;height:300px;width:100%;object-fit:cover">
+<div class="notice">Walk-ins are welcome for BP and glucose checks. Vaccination and home visits need a booking so a certified pharmacist is ready for you.</div></div>
+</div></div>
+<div class="modal-bg" id="svc-modal"><div class="modal"><div class="big">🩺</div><h2>Booking confirmed</h2><p class="sub" id="svc-modal-text" style="margin:12px 0 20px"></p><a class="btn" href="dashboard.html">View in my account</a> <button class="btn white" onclick="document.getElementById('svc-modal').classList.remove('show')">Done</button></div></div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById("service-grid").innerHTML=SERVICES.map(s=>`<article class="card">
+<a class="card-img" href="#svc-form" onclick="pickService('${s.id}')"><img src="images/${s.img}" alt="${s.name}"><span class="badge">${s.time}</span></a>
+<div class="card-body"><a class="card-name" href="#svc-form" onclick="pickService('${s.id}')">${s.name}</a>
+<p class="sub" style="font-size:.93rem">${s.desc}</p>
+<div class="price-row"><div><strong>${s.price===0?"Free":money(s.price)}</strong><small>${s.time} · in-store</small></div>
+<button class="add-btn" onclick="pickService('${s.id}');document.getElementById('svc-form').scrollIntoView({behavior:'smooth'})">Book</button></div></div></article>`).join("");
+document.getElementById("svc-name").innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.name} — ${s.price===0?"Free":money(s.price)}</option>`).join("");
+document.getElementById("svc-store").innerHTML=STORES.map(s=>`<option>${s.name}</option>`).join("");
+let svcSlot="10:00 AM";
+const SLOTS2=["9:00 AM","10:00 AM","12:00 PM","3:00 PM","5:00 PM","7:00 PM"];
+function drawSlots(){document.getElementById("svc-slots").innerHTML=SLOTS2.map(t=>`<div class="radio-card ${t===svcSlot?"on":""}" onclick="svcSlot='${t}';drawSlots()">${t}</div>`).join("")}
+drawSlots();
+function pickService(id){document.getElementById("svc-name").value=id}
+document.getElementById("svc-date").min=new Date().toISOString().slice(0,10);
+document.getElementById("svc-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=document.getElementById("svc-patient").value.trim(),phone=document.getElementById("svc-phone").value.trim(),date=document.getElementById("svc-date").value;
+ let ok=name.length>=3;document.getElementById("err-svc-patient").style.display=ok?"none":"block";
+ const okPhone=validPhone(phone);document.getElementById("err-svc-phone").style.display=okPhone?"none":"block";ok=ok&&okPhone;
+ const okDate=!!date;document.getElementById("err-svc-date").style.display=okDate?"none":"block";ok=ok&&okDate;
+ if(!ok){toast("Please fix the highlighted fields",false);return}
+ const svc=SERVICES.find(s=>s.id===document.getElementById("svc-name").value);
+ const ref="SVC-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ const list=store.get("bookings",[]);
+ list.unshift({ref,service:svc.name,price:svc.price,store:document.getElementById("svc-store").value,patient:name,phone,date,slot:svcSlot,status:"Confirmed"});
+ store.set("bookings",list);
+ document.getElementById("svc-modal-text").innerHTML=`<b>${svc.name}</b> for <b>${name}</b> at ${document.getElementById("svc-store").value} on <b>${date}</b> at <b>${svcSlot}</b>. Booking ref <b>${ref}</b> — an SMS confirmation is on its way to ${phone}.`;
+ document.getElementById("svc-modal").classList.add("show");
+});
+</script></body></html>

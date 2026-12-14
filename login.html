@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — MediPlus Care</title><meta name="description" content="Your MediPlus Care account — orders, prescriptions, refill plans and CarePoints.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="topbar"><div class="wrap"><span>🚑 24-hour pharmacy helpline <b>16246</b> · Free delivery on orders over ৳800</span><span>Code <b>HEALTH10</b> for 10% off your first order</span></div></div>
+<header class="site"><div class="wrap head-row">
+<button class="icon-btn" id="menu-btn" aria-label="Menu">☰</button>
+<a class="logo" href="index.html">Medi<span>Plus</span> Care<small>Pharmacy · Health · Care</small></a>
+<div class="searchbox"><input id="header-search" type="text" placeholder="Search medicine, generic name or health product…"><button onclick="const v=document.getElementById('header-search').value.trim();if(v)location.href='shop.html?q='+encodeURIComponent(v)">Search</button></div>
+<div class="head-actions"><button class="icon-btn" id="theme-btn" aria-label="Toggle theme">☾</button>
+<a id="account-link" href="login.html">Sign in</a>
+<a class="basket-link" href="cart.html">Order<span class="cart-count">0</span></a></div></div>
+<nav class="main" id="main-nav"><div class="wrap"><a href="index.html" class="">Home</a><a href="shop.html" class="">Medicines & Care</a><a href="prescription.html" class=" rx-link">Upload Prescription</a><a href="refill.html" class="">Refills</a><a href="services.html" class="">Health Services</a><a href="stores.html" class="">Our Stores</a><a href="about.html" class="">About</a><a href="contact.html" class="">Contact</a></div></nav></header>
+
+<div class="wrap"><div class="auth-wrap"><form class="panel" id="login-form" novalidate>
+<h1>Welcome back</h1><p class="sub" style="margin-bottom:22px">Sign in to track orders, manage refills and use your CarePoints.</p>
+<div class="field"><label>Email *</label><input type="email" id="li-email" placeholder="you@example.com"><div class="err-text" id="err-li-email">Enter a valid email address.</div></div>
+<div class="field"><label>Password *</label><input type="password" id="li-pass" placeholder="Your password"><div class="err-text" id="err-li-pass">Please enter your password.</div></div>
+<div style="text-align:right;margin-bottom:16px"><a href="forgot.html" style="color:var(--teal);font-weight:700">Forgot password?</a></div>
+<button class="btn" type="submit" style="width:100%">Sign in</button>
+<div class="switch-line">New to MediPlus Care? <a href="signup.html">Create an account</a></div>
+</form></div></div>
+
+<footer class="site"><div class="wrap"><div class="foot-grid">
+<div><div class="logo" style="color:#fff">Medi<span>Plus</span> Care</div><p style="margin-top:12px">Licensed pharmacists, genuine medicine and honest prices — serving Dhaka, Chattogram and Khulna since 2016, with 24-hour flagship stores in Dhanmondi and Banani.</p></div>
+<div><h4>Pharmacy</h4><a href="shop.html">Medicines & care</a><a href="prescription.html">Upload prescription</a><a href="refill.html">Refill plans</a><a href="services.html">Health services</a></div>
+<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a><a href="stores.html">Store locations</a><a href="dashboard.html">Track my order</a></div>
+<div><h4>Head office</h4><p>House 27, Road 7, Dhanmondi<br>Dhaka 1205, Bangladesh<br><br>care@medipluscare.com.bd<br>Helpline: 16246 (24 hours)</p></div>
+</div><div class="foot-bottom"><span>© <span id="year"></span> MediPlus Care Ltd. Drug licence no. DGDA-DHK-2016-4471. Prices include VAT.</span><span>bKash · Nagad · Cards · Cash on delivery</span></div></div></footer>
+<div id="cart-ribbon"><span id="ribbon-text"></span><a href="cart.html">Review order →</a></div>
+<script src="data.js"></script><script src="app.js"></script><script>
+document.getElementById("login-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=document.getElementById("li-email").value.trim().toLowerCase(),pass=document.getElementById("li-pass").value;
+ let ok=validEmail(email);document.getElementById("err-li-email").style.display=ok?"none":"block";
+ const okPass=pass.length>=1;document.getElementById("err-li-pass").style.display=okPass?"none":"block";ok=ok&&okPass;
+ if(!ok)return;
+ const users=store.get("users",[]),user=users.find(x=>x.email===email);
+ if(!user){toast("No account found for this email — please sign up first",false);return}
+ if(user.passHash!==hash(user.salt+pass)){toast("Incorrect password. Please try again.",false);return}
+ store.set("session",{name:user.name,email:user.email,phone:user.phone});
+ toast("Welcome back, "+user.name.split(" ")[0]);
+ const next=new URLSearchParams(location.search).get("next");
+ setTimeout(()=>location.href=next||"dashboard.html",600);
+});
+</script></body></html>
